@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Elderly Companion{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}">Elderly Companion</a>
+  {% if current_user.is_authenticated %}
+  <nav><span>{{ current_user.name }}</span><a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('logout') }}">Logout</a></nav>
+  {% else %}
+  <nav><a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Register</a></nav>
+  {% endif %}
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages() %}{% if messages %}<div class="messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Supporting everyday wellbeing and caregiver connection.</footer>
+</body>
+</html>

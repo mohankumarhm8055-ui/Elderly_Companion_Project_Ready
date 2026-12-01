@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Medications{% endblock %}
+{% block content %}<h1>Medication Management</h1>
+<section class="panel"><h2>Add medication</h2><form method="post">
+<label>Medicine name</label><input name="medicine_name" required>
+<label>Reminder time</label><input name="reminder_time" placeholder="e.g. 8:00 AM">
+<label>Instructions</label><textarea name="instructions" rows="2"></textarea>
+<button type="submit">Add medication</button></form></section>
+<h2>Your medicines</h2>
+{% if medicines %}{% for item in medicines %}<section class="panel"><h3>{{ item.medicine_name }}</h3><p>Reminder: {{ item.reminder_time or 'Not set' }}</p><p>{{ item.instructions or '' }}</p>
+{% if item.completed %}<span class="status">Marked as taken</span>{% else %}<form method="post" action="{{ url_for('complete_medicine', medicine_id=item.id) }}"><button type="submit">Mark as taken</button></form>{% endif %}</section>{% endfor %}{% else %}<p>No medications added yet.</p>{% endif %}
+{% endblock %}

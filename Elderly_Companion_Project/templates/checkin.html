@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Wellness Check-in{% endblock %}
+{% block content %}<section class="panel"><h1>Daily Wellness Check-in</h1>
+<form method="post">
+<label>How are you feeling today?</label><select name="feeling" required><option>Good</option><option>Okay</option><option>Not well</option><option>Sad</option><option>Anxious</option></select>
+<label>How did you sleep?</label><select name="sleep"><option>Well</option><option>Average</option><option>Poorly</option></select>
+<label>Did you take your medicine?</label><select name="medicine"><option>Yes</option><option>No</option><option>Not prescribed today</option></select>
+<label>Have you had your meals?</label><select name="meals"><option>All meals</option><option>Some meals</option><option>No meals yet</option></select>
+<label>Do you need any assistance?</label><textarea name="assistance" rows="3" placeholder="Tell your caregiver if you need anything"></textarea>
+<button type="submit">Submit check-in</button></form></section>{% endblock %}

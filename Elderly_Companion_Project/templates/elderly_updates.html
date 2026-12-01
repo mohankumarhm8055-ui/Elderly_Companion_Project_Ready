@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Wellness Updates{% endblock %}
+{% block content %}<h1>Wellness updates: {{ elderly.name }}</h1><p>{{ elderly.email }}</p>
+{% if records %}{% for item in records %}<section class="panel"><div class="date">{{ item.created_at.strftime('%d %b %Y, %I:%M %p') }}</div>
+<p><strong>Feeling:</strong> {{ item.feeling or '—' }}</p><p><strong>Sleep:</strong> {{ item.sleep or '—' }}</p><p><strong>Medicine:</strong> {{ item.medicine or '—' }}</p><p><strong>Meals:</strong> {{ item.meals or '—' }}</p><p><strong>Assistance:</strong> {{ item.assistance or 'None' }}</p></section>{% endfor %}{% else %}<section class="panel">No wellness check-ins submitted yet.</section>{% endif %}
+{% endblock %}

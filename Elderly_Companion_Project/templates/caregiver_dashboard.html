@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Caregiver Dashboard{% endblock %}
+{% block content %}
+<h1>Caregiver Dashboard</h1><p class="lead">Welcome, {{ user.name }}.</p>
+<a class="button-link" href="{{ url_for('link_elderly') }}">Link an elderly account</a>
+<a class="button-link secondary" href="{{ url_for('notifications') }}">Notifications</a>
+<h2>Linked elderly accounts</h2>
+{% if members %}<div class="cards">{% for member in members %}<a class="card" href="{{ url_for('elderly_updates', elderly_id=member.id) }}"><h3>{{ member.name }}</h3><p>{{ member.email }}</p><strong>View wellness updates →</strong></a>{% endfor %}</div>{% else %}<section class="panel"><p>No elderly accounts linked yet. Use “Link an elderly account” to get started.</p></section>{% endif %}
+{% if alerts %}<h2>Unacknowledged SOS alerts</h2>{% for alert in alerts %}<section class="panel alert"><strong>{{ alert.message }}</strong><p>From user ID {{ alert.user_id }} · {{ alert.created_at.strftime('%d %b %Y, %I:%M %p') }}</p></section>{% endfor %}{% endif %}
+{% endblock %}

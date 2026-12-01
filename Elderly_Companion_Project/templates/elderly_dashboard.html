@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Elderly Dashboard{% endblock %}
+{% block content %}
+<h1>Hello, {{ user.name }}!</h1><p class="lead">How are you feeling today?</p>
+<div class="cards">
+<a class="card" href="{{ url_for('checkin') }}"><h2>Daily check-in</h2><p>Share how you are feeling, sleeping and eating.</p></a>
+<a class="card" href="{{ url_for('medications') }}"><h2>My medications</h2><p>View and manage your medicine reminders.</p></a>
+</div>
+<section class="panel sos"><h2>Need urgent help?</h2><p>Send an alert to your linked caregiver.</p>
+<form method="post" action="{{ url_for('sos') }}"><input name="message" placeholder="Optional message"><button class="danger" type="submit">Send SOS Alert</button></form></section>
+{% endblock %}

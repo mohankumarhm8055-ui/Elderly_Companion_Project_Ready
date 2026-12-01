@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Link Elderly Account{% endblock %}
+{% block content %}<section class="panel narrow"><h1>Link Elderly Account</h1><p>Enter the email address used by the elderly person's account.</p>
+<form method="post"><label>Elderly account email</label><input type="email" name="email" required><button type="submit">Link account</button></form>
+<a href="{{ url_for('dashboard') }}">Back to dashboard</a></section>{% endblock %}
