@@ -258,6 +258,10 @@ export default async (req: Request, _context: Context) => {
   const { flashes, clearHeader } = readFlashes(cookies);
 
   try {
+    if (path === "/favicon.ico") {
+      return new Response(null, { status: 204 });
+    }
+
     if (path === "/" && method === "GET") {
       return redirectResponse(user ? "/dashboard" : "/login");
     }
@@ -328,6 +332,11 @@ export default async (req: Request, _context: Context) => {
         makeCookieHeader(SESSION_COOKIE, "", 0),
         setFlashCookie("You have been logged out."),
       ]);
+    }
+
+    const isProtectedRoute = /^\/(dashboard|checkin|sos|link_elderly|elderly_updates\/\d+|medications|complete_medicine\/\d+|notifications|mark_notification_read\/\d+)$/.test(path);
+    if (!isProtectedRoute) {
+      return new Response("Not Found", { status: 404 });
     }
 
     if (!user) {
