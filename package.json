@@ -1,0 +1,10 @@
+{
+  "name": "elderly-companion-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/database": "^1.0.0",
+    "@netlify/functions": "^3.0.0"
+  }
+}

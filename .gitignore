@@ -24,3 +24,7 @@ instance/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Node / Netlify
+node_modules/
+.netlify/
